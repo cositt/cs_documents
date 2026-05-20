@@ -20,6 +20,11 @@ wheels/
 .installed.cfg
 *.egg
 
+# Odoo
+*.pyc
+.odoo_module_installed
+*.pot
+
 # IDE
 .vscode/
 .idea/
@@ -27,6 +32,9 @@ wheels/
 *.swo
 *~
 .DS_Store
+
+# Logs
+*.log
 
 # Environment
 .env

@@ -1,6 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <!-- Views for cs.document will be added here -->
+        <record id="cs_document_view_list" model="ir.ui.view">
+            <field name="name">cs.document.list</field>
+            <field name="model">cs.document</field>
+            <field name="arch" type="xml">
+                <list string="Documentos"
+                      decoration-warning="state == 'pendiente'"
+                      decoration-success="state == 'firmado'"
+                      decoration-muted="state == 'caducado'">
+                    <field name="name"/>
+                    <field name="resident_id"/>
+                    <field name="document_type"/>
+                    <field name="state"/>
+                    <field name="date"/>
+                    <field name="expiry_date" optional="hide"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="cs_document_view_form" model="ir.ui.view">
+            <field name="name">cs.document.form</field>
+            <field name="model">cs.document</field>
+            <field name="arch" type="xml">
+                <form string="Documento">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group string="Documento">
+                                <field name="resident_id"/>
+                                <field name="document_type"/>
+                                <field name="state"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group string="Fechas">
+                                <field name="date"/>
+                                <field name="expiry_date"/>
+                            </group>
+                        </group>
+                        <group string="Archivos adjuntos">
+                            <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                        </group>
+                        <group string="Observaciones">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="cs_document_view_search" model="ir.ui.view">
+            <field name="name">cs.document.search</field>
+            <field name="model">cs.document</field>
+            <field name="arch" type="xml">
+                <search string="Documentos">
+                    <field name="name"/>
+                    <field name="resident_id"/>
+                    <separator/>
+                    <filter name="filter_pendiente" string="Pendientes" domain="[('state', '=', 'pendiente')]"/>
+                    <filter name="filter_firmado" string="Firmados" domain="[('state', '=', 'firmado')]"/>
+                    <separator/>
+                    <filter name="group_resident" string="Agrupar: residente" context="{'group_by': 'resident_id'}"/>
+                    <filter name="group_type" string="Agrupar: tipo" context="{'group_by': 'document_type'}"/>
+                    <filter name="group_state" string="Agrupar: estado" context="{'group_by': 'state'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="cs_document_action" model="ir.actions.act_window">
+            <field name="name">Documentos</field>
+            <field name="res_model">cs.document</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Gestione los documentos clínicos y administrativos de los residentes.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_cs_documents_root"
+                  name="Documentos"
+                  parent="cs_resident.cs_menu"
+                  sequence="60"/>
+        <menuitem id="menu_cs_documents_list"
+                  name="Todos los documentos"
+                  parent="menu_cs_documents_root"
+                  action="cs_document_action"
+                  sequence="10"/>
     </data>
 </odoo>
